@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growzi — Interaction Type Framework</title>
+<style>
+  :root {
+    --bg: #111510;
+    --surface: #1a1f18;
+    --surface-2: #222820;
+    --surface-3: #2c332a;
+    --border: #343d31;
+    --border-light: #404840;
+    --text-primary: #e8ede4;
+    --text-secondary: #8a9485;
+    --text-muted: #5a6357;
+    --green: #6db561;
+    --green-dim: #3d6b38;
+    --green-soft: #2a3d27;
+    --amber: #c9923a;
+    --amber-soft: #3d2e1a;
+    --blue: #5a9ab5;
+    --blue-soft: #1a2e3d;
+    --rose: #c97a72;
+    --rose-soft: #3d1f1d;
+    --violet: #9b7ec8;
+    --violet-soft: #261e3d;
+    --teal: #5ab5a0;
+    --teal-soft: #1a3d38;
+
+    --type-1: var(--green);
+    --type-1-bg: var(--green-soft);
+    --type-2: var(--amber);
+    --type-2-bg: var(--amber-soft);
+    --type-3: var(--blue);
+    --type-3-bg: var(--blue-soft);
+    --type-4: var(--teal);
+    --type-4-bg: var(--teal-soft);
+    --type-5: var(--violet);
+    --type-5-bg: var(--violet-soft);
+
+    --radius: 12px;
+    --radius-sm: 7px;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0 0 80px;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    padding: 52px 48px 40px;
+    border-bottom: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .doc-header .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .doc-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -.02em;
+    margin-bottom: 10px;
+  }
+  .doc-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 620px;
+    line-height: 1.65;
+  }
+  .doc-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .doc-meta span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .doc-meta strong { color: var(--text-secondary); }
+
+  /* ── Layout ── */
+  .doc-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-top: 60px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -.01em;
+  }
+  .section > p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    max-width: 700px;
+    margin-bottom: 32px;
+  }
+
+  /* ── Principles grid ── */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 0;
+  }
+  .principle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .principle-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .principle-card p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  /* ── Type cards ── */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .type-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .type-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .type-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .type-meta { flex: 1; }
+  .type-meta h3 {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    margin-bottom: 4px;
+  }
+  .type-meta .type-subtitle {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  .type-meta .type-def {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 680px;
+  }
+
+  .type-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .type-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .type-col {
+    padding: 22px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .type-col:last-child { border-right: none; }
+
+  .col-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* Anatomy slot diagram */
+  .anatomy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .slot {
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .slot-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .slot.required {
+    background: var(--surface-3);
+    color: var(--text-primary);
+  }
+  .slot.optional {
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-light);
+  }
+
+  /* Element pills */
+  .element-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .el-pill {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .el-pill.core {
+    background: var(--surface-3);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+  }
+  .el-pill.optional {
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    border: 1px dashed var(--border);
+  }
+  .el-pill.na {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    text-decoration: line-through;
+    opacity: .5;
+  }
+
+  /* Story pills */
+  .story-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .story-pill {
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .story-pill .story-id {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .05em;
+    margin-bottom: 3px;
+  }
+  .story-pill .story-desc {
+    color: var(--text-secondary);
+    line-height: 1.45;
+    font-size: 11.5px;
+  }
+  .story-pill.multistep {
+    border-style: dashed;
+  }
+  .multistep-badge {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Color themes per type */
+  .t1 .type-badge { background: var(--green-soft); }
+  .t1 .type-meta h3 { color: var(--green); }
+  .t1 .type-tag { background: var(--green-soft); color: var(--green); }
+  .t1 .slot-dot { background: var(--green); }
+  .t1 .story-pill .story-id { color: var(--green); }
+  .t1 .multistep-badge { background: var(--green-soft); color: var(--green); }
+
+  .t2 .type-badge { background: var(--amber-soft); }
+  .t2 .type-meta h3 { color: var(--amber); }
+  .t2 .type-tag { background: var(--amber-soft); color: var(--amber); }
+  .t2 .slot-dot { background: var(--amber); }
+  .t2 .story-pill .story-id { color: var(--amber); }
+  .t2 .multistep-badge { background: var(--amber-soft); color: var(--amber); }
+
+  .t3 .type-badge { background: var(--blue-soft); }
+  .t3 .type-meta h3 { color: var(--blue); }
+  .t3 .type-tag { background: var(--blue-soft); color: var(--blue); }
+  .t3 .slot-dot { background: var(--blue); }
+  .t3 .story-pill .story-id { color: var(--blue); }
+  .t3 .multistep-badge { background: var(--blue-soft); color: var(--blue); }
+
+  .t4 .type-badge { background: var(--teal-soft); }
+  .t4 .type-meta h3 { color: var(--teal); }
+  .t4 .type-tag { background: var(--teal-soft); color: var(--teal); }
+  .t4 .slot-dot { background: var(--teal); }
+  .t4 .story-pill .story-id { color: var(--teal); }
+  .t4 .multistep-badge { background: var(--teal-soft); color: var(--teal); }
+
+  .t5 .type-badge { background: var(--violet-soft); }
+  .t5 .type-meta h3 { color: var(--violet); }
+  .t5 .type-tag { background: var(--violet-soft); color: var(--violet); }
+  .t5 .slot-dot { background: var(--violet); }
+  .t5 .story-pill .story-id { color: var(--violet); }
+  .t5 .multistep-badge { background: var(--violet-soft); color: var(--violet); }
+
+  /* ── Vocabulary section ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .vocab-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .vocab-group h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .vocab-item {
+    margin-bottom: 12px;
+  }
+  .vocab-item:last-child { margin-bottom: 0; }
+  .vocab-item .vi-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+  .vocab-item .vi-desc {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .vocab-item .vi-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .vi-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .vi-dot.t1c { background: var(--green); }
+  .vi-dot.t2c { background: var(--amber); }
+  .vi-dot.t3c { background: var(--blue); }
+  .vi-dot.t4c { background: var(--teal); }
+  .vi-dot.t5c { background: var(--violet); }
+  .vi-type-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* ── Multi-step diagram ── */
+  .multistep-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .flow-row:last-child { margin-bottom: 0; }
+  .flow-id {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    width: 60px;
+    color: var(--text-muted);
+  }
+  .flow-step {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .flow-arrow {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .flow-note {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-left: 4px;
+  }
+
+  /* ── Story map table ── */
+  .story-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .story-table th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .story-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    background: var(--surface);
+  }
+  .story-table tr:hover td { background: var(--surface-2); }
+  .story-table .s-id {
+    font-weight: 700;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .story-table .s-phase {
+    white-space: nowrap;
+    color: var(--text-secondary);
+  }
+  .story-table .s-summary {
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .story-table .s-return {
+    color: var(--text-secondary);
+    font-size: 11.5px;
+  }
+  .type-chip {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    white-space: nowrap;
+    letter-spacing: .03em;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .legend-swatch {
+    width: 24px;
+    height: 10px;
+    border-radius: 5px;
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── Footnote ── */
+  .footnote {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════ -->
+<div class="doc-header">
+  <div class="eyebrow">Growzi · UX Design</div>
+  <h1>Interaction Type Framework</h1>
+  <p>A design vocabulary for agent-initiated card interactions. This framework defines five interaction types, the UI elements valid in each, and how cards can chain into multi-step flows. All interactions are initiated by the Growzi agent system — never by the user.</p>
+  <div class="doc-meta">
+    <span><strong>Scope:</strong> Virtual-origin stories · Home screen cards</span>
+    <span><strong>Stories mapped:</strong> 30</span>
+    <span><strong>Interaction types:</strong> 5</span>
+    <span><strong>Version:</strong> 1.0 · April 2026</span>
+  </div>
+</div>
+
+<div class="doc-body">
+
+<!-- ═══════════════════════════════════════════
+     CORE PRINCIPLES
+════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Foundation</div>
+  <div class="principles">
+    <div class="principle-card">
+      <h4>Agent-initiated only</h4>
+      <p>Cards on the home screen are always surfaced by the Growzi agent system. The user responds — they never initiate. This shapes every pattern: Growzi leads with context and reasoning, then invites the user to act.</p>
+    </div>
+    <div class="principle-card">
+      <h4>Response type is the axis</h4>
+      <p>The framework is organized by what the user must do — not by lifecycle phase or story origin. The same interaction type can appear across Plan, Plant, Maintain, Harvest, and Renew.</p>
+    </div>
+    <div class="principle-card">
+      <h4>Urgency shapes tone, not structure</h4>
+      <p>A hard freeze warning and a harvest nudge can both be Acknowledge cards. Urgency changes copy, color, and animation — but the element anatomy stays consistent within each type.</p>
+    </div>
+    <div class="principle-card">
+      <h4>Cards can be multi-step</h4>
+      <p>When a story spans more than one interaction type (e.g. warn → decide → act), the card progresses through steps without the user leaving the surface. Each step has its own anatomy.</p>
+    </div>
+    <div class="principle-card">
+      <h4>Elements are a vocabulary</h4>
+      <p>Each interaction type has a set of valid elements — some required, some optional. Elements are the atoms; the assembled anatomy is the molecule. No element is "owned" by a single type.</p>
+    </div>
+    <div class="principle-card">
+      <h4>Rich media is first-class</h4>
+      <p>Data visualizations, diagrams, weather tiles, and photos are not decorative — they carry information Growzi is presenting as evidence or context for the user's response.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     INTERACTION TYPES
+════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Interaction Types</div>
+
+  <div class="type-grid">
+
+    <!-- ── TYPE 1: ACKNOWLEDGE ── -->
+    <div class="type-card t1">
+      <div class="type-header">
+        <div class="type-badge">🌿</div>
+        <div class="type-meta">
+          <div class="pill-row" style="margin-bottom:6px">
+            <h3>Acknowledge</h3>
+            <span class="type-tag">Type 1</span>
+          </div>
+          <div class="type-subtitle">Read &amp; confirm · Low cognitive load</div>
+          <div class="type-def">Growzi surfaces information the user needs to be aware of. No decision is required. The user reads, processes, and dismisses or optionally snoozes. The key signal is that the system has been heard — not that the user has chosen between paths.</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div class="type-col">
+          <div class="col-label">Card Anatomy</div>
+          <div class="anatomy">
+            <div class="slot required"><span class="slot-dot"></span>Header — title of alert or nudge</div>
+            <div class="slot required"><span class="slot-dot"></span>Body copy — Growzi's reasoning</div>
+            <div class="slot optional"><span class="slot-dot"></span>Media zone — weather tile, data viz, photo</div>
+            <div class="slot optional"><span class="slot-dot"></span>Accordion — extra detail on demand</div>
+            <div class="slot required"><span class="slot-dot"></span>Primary CTA — "Got it" / "Dismiss"</div>
+            <div class="slot optional"><span class="slot-dot"></span>Secondary CTA — "Snooze" / "Remind me"</div>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Valid Elements</div>
+          <div class="element-list">
+            <span class="el-pill core">Header</span>
+            <span class="el-pill core">Body copy</span>
+            <span class="el-pill core">Primary CTA</span>
+            <span class="el-pill optional">Secondary CTA</span>
+            <span class="el-pill optional">Weather tile</span>
+            <span class="el-pill optional">Data viz</span>
+            <span class="el-pill optional">Image / photo</span>
+            <span class="el-pill optional">Accordion</span>
+            <span class="el-pill na">Option tiles</span>
+            <span class="el-pill na">Camera</span>
+            <span class="el-pill na">Voice recorder</span>
+            <span class="el-pill na">Checklist</span>
+            <span class="el-pill na">Survey</span>
+          </div>
+          <div style="margin-top:14px; font-size:11px; color:var(--text-muted)">
+            <span style="background:var(--surface-3);padding:2px 7px;border-radius:4px;margin-right:6px">Solid = core</span>
+            <span style="border:1px dashed var(--border-light);padding:2px 7px;border-radius:4px;margin-right:6px">Dashed = optional</span>
+            <span style="opacity:.45;padding:2px 7px;border-radius:4px">Strikethrough = not valid</span>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Stories</div>
+          <div class="story-list">
+            <div class="story-pill">
+              <div class="story-id">VC-01</div>
+              <div class="story-desc">Hard freeze warning — synthesize protection strategies for sensitive plants. <span class="multistep-badge" style="background:var(--green-soft);color:var(--green)">→ Decide</span></div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VD-04</div>
+              <div class="story-desc">"If you want peak flavor, today's the day" — harvest nudge with no decision needed.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VD-06</div>
+              <div class="story-desc">Crop has passed peak harvest — reframed as seed saving or composting opportunity.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VD-05</div>
+              <div class="story-desc">User harvested everything at once — Growzi suggests staggered approach next time.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VB-01</div>
+              <div class="story-desc">Ground too cold for okra — planting signal is delayed, user is informed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TYPE 2: DECIDE ── -->
+    <div class="type-card t2">
+      <div class="type-header">
+        <div class="type-badge">🌱</div>
+        <div class="type-meta">
+          <div class="pill-row" style="margin-bottom:6px">
+            <h3>Decide</h3>
+            <span class="type-tag">Type 2</span>
+          </div>
+          <div class="type-subtitle">Choose between paths · Medium cognitive load</div>
+          <div class="type-def">Growzi has reasoned through a situation and surfaced 2–3 options, each with its own tradeoffs. The user's job is to choose. Growzi leads with context — why this matters, what it observed — then presents the options. All option display patterns (tiles, carousel, radio, inline buttons) are valid; the right choice depends on the specific story.</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div class="type-col">
+          <div class="col-label">Card Anatomy</div>
+          <div class="anatomy">
+            <div class="slot required"><span class="slot-dot"></span>Header — decision title</div>
+            <div class="slot required"><span class="slot-dot"></span>Body copy — Growzi's reasoning &amp; context</div>
+            <div class="slot optional"><span class="slot-dot"></span>Media zone — calendar, map, simulation, chart</div>
+            <div class="slot required"><span class="slot-dot"></span>Option zone — tiles / carousel / radio / buttons</div>
+            <div class="slot optional"><span class="slot-dot"></span>Accordion — tradeoff detail per option</div>
+            <div class="slot required"><span class="slot-dot"></span>Confirm CTA per option</div>
+            <div class="slot optional"><span class="slot-dot"></span>Secondary CTA — "Decide later" / "Skip"</div>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Valid Elements</div>
+          <div class="element-list">
+            <span class="el-pill core">Header</span>
+            <span class="el-pill core">Body copy</span>
+            <span class="el-pill core">Option tiles</span>
+            <span class="el-pill core">Primary CTA</span>
+            <span class="el-pill optional">Secondary CTA</span>
+            <span class="el-pill optional">Carousel</span>
+            <span class="el-pill optional">Calendar view</span>
+            <span class="el-pill optional">Data viz</span>
+            <span class="el-pill optional">Diagram</span>
+            <span class="el-pill optional">Accordion</span>
+            <span class="el-pill optional">Binary tap</span>
+            <span class="el-pill na">Camera</span>
+            <span class="el-pill na">Voice recorder</span>
+            <span class="el-pill na">Slider</span>
+            <span class="el-pill na">Survey</span>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Stories</div>
+          <div class="story-list">
+            <div class="story-pill">
+              <div class="story-id">VA-01</div>
+              <div class="story-desc">Vacation conflicts with germination window — user chooses a new planting date.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VA-02</div>
+              <div class="story-desc">Low-maintenance layout proposed based on last season's time budget — accept or adjust.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VA-03</div>
+              <div class="story-desc">Compost tea brewing window identified — user decides to act this weekend or pass.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VB-02</div>
+              <div class="story-desc">Rare heat-tolerant heirloom variety available at seed bank — pursue or skip.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VB-03</div>
+              <div class="story-desc">Sterilized seed-start protocol proposed for Damping Off prevention — accept or decline.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VE-01</div>
+              <div class="story-desc">Declining performance — leave bed fallow or rotate crop families.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VE-02</div>
+              <div class="story-desc">Seasonal boundary — Growzi proposes a reset: clear tasks, summarize, renew.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VE-03</div>
+              <div class="story-desc">Repeated struggle pattern — structural change with opt-outs and tradeoffs presented.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TYPE 3: INPUT / LOG ── -->
+    <div class="type-card t3">
+      <div class="type-header">
+        <div class="type-badge">📋</div>
+        <div class="type-meta">
+          <div class="pill-row" style="margin-bottom:6px">
+            <h3>Input / Log</h3>
+            <span class="type-tag">Type 3</span>
+          </div>
+          <div class="type-subtitle">Contribute data back · Variable cognitive load</div>
+          <div class="type-def">Growzi needs information from the user to update the virtual garden, validate a prediction, or complete a record. The user contributes via photo, voice, text, number, checklist, or survey. Cognitive load varies by story — a single tap to confirm a weight is light; a multi-field log is heavier. Any combination of input elements is valid.</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div class="type-col">
+          <div class="col-label">Card Anatomy</div>
+          <div class="anatomy">
+            <div class="slot required"><span class="slot-dot"></span>Header — what's being logged</div>
+            <div class="slot required"><span class="slot-dot"></span>Body copy — Growzi's request &amp; context</div>
+            <div class="slot optional"><span class="slot-dot"></span>Media prompt — reference photo or example</div>
+            <div class="slot required"><span class="slot-dot"></span>Input zone — one or more input elements</div>
+            <div class="slot optional"><span class="slot-dot"></span>Accordion — why this data matters</div>
+            <div class="slot required"><span class="slot-dot"></span>Submit CTA</div>
+            <div class="slot optional"><span class="slot-dot"></span>Secondary CTA — "Skip for now"</div>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Valid Elements</div>
+          <div class="element-list">
+            <span class="el-pill core">Header</span>
+            <span class="el-pill core">Body copy</span>
+            <span class="el-pill core">Primary CTA</span>
+            <span class="el-pill optional">Camera / photo</span>
+            <span class="el-pill optional">Voice recorder</span>
+            <span class="el-pill optional">Text field</span>
+            <span class="el-pill optional">Numeric input</span>
+            <span class="el-pill optional">Slider</span>
+            <span class="el-pill optional">Checklist</span>
+            <span class="el-pill optional">Survey / rating</span>
+            <span class="el-pill optional">Carousel</span>
+            <span class="el-pill optional">Image / photo</span>
+            <span class="el-pill optional">Secondary CTA</span>
+            <span class="el-pill optional">Accordion</span>
+            <span class="el-pill na">Option tiles</span>
+            <span class="el-pill na">Calendar view</span>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Stories</div>
+          <div class="story-list">
+            <div class="story-pill multistep">
+              <div class="story-id">VB-06 <span class="multistep-badge" style="background:var(--violet-soft);color:var(--violet)">← Clarify</span></div>
+              <div class="story-desc">William shares photos + voice note of 2-week-old seeds; unexpected seedling needs identification.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VD-03</div>
+              <div class="story-desc">Victoria's voice note — "7 medium tomatoes" — converted to quantitative weight estimate.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VC-03</div>
+              <div class="story-desc">Squash plant fruit load prediction — Growzi wants confirmation from Umar on current weight.</div>
+            </div>
+            <div class="story-pill multistep">
+              <div class="story-id">VD-02 <span class="multistep-badge" style="background:var(--teal-soft);color:var(--teal)">← Go Do</span></div>
+              <div class="story-desc">Weston may be picking peaches silently — Growzi checks if fruit load has decreased.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VC-02</div>
+              <div class="story-desc">Two weeks of cold + cloud cover — Growzi wants Yosef to confirm updated growth hypothesis.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TYPE 4: GO DO + RETURN ── -->
+    <div class="type-card t4">
+      <div class="type-header">
+        <div class="type-badge">🌾</div>
+        <div class="type-meta">
+          <div class="pill-row" style="margin-bottom:6px">
+            <h3>Go Do + Return</h3>
+            <span class="type-tag">Type 4</span>
+          </div>
+          <div class="type-subtitle">Physical task dispatch · Action-oriented</div>
+          <div class="type-def">Growzi dispatches the user on a physical task in the garden — harvest, move pots, protect plants, inspect. The card provides supporting context or instructions, then waits for a return signal. The return signal is specific to each story: a completion tap, a photo, a checklist completion, or a voice note confirming the action.</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div class="type-col">
+          <div class="col-label">Card Anatomy</div>
+          <div class="anatomy">
+            <div class="slot required"><span class="slot-dot"></span>Header — the task name</div>
+            <div class="slot required"><span class="slot-dot"></span>Body copy — instruction + why now</div>
+            <div class="slot optional"><span class="slot-dot"></span>Media zone — reference photo, diagram</div>
+            <div class="slot optional"><span class="slot-dot"></span>Checklist — multi-step physical task</div>
+            <div class="slot optional"><span class="slot-dot"></span>Step indicator — progress through sub-tasks</div>
+            <div class="slot required"><span class="slot-dot"></span>Return signal zone — completion element</div>
+            <div class="slot required"><span class="slot-dot"></span>"I'm done" CTA / Completion tap</div>
+            <div class="slot optional"><span class="slot-dot"></span>Secondary CTA — "Can't do it now"</div>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Valid Elements + Return Signals</div>
+          <div class="element-list">
+            <span class="el-pill core">Header</span>
+            <span class="el-pill core">Body copy</span>
+            <span class="el-pill core">Completion tap</span>
+            <span class="el-pill core">Primary CTA</span>
+            <span class="el-pill optional">Checklist</span>
+            <span class="el-pill optional">Camera / photo</span>
+            <span class="el-pill optional">Voice recorder</span>
+            <span class="el-pill optional">Image / photo</span>
+            <span class="el-pill optional">Diagram</span>
+            <span class="el-pill optional">Step indicator</span>
+            <span class="el-pill optional">Secondary CTA</span>
+            <span class="el-pill na">Option tiles</span>
+            <span class="el-pill na">Survey / rating</span>
+            <span class="el-pill na">Slider</span>
+            <span class="el-pill na">Calendar view</span>
+          </div>
+          <div style="margin-top:16px">
+            <div class="col-label">Return signal per story</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7">
+              <div><strong style="color:var(--teal)">VD-01</strong> → Completion tap + optional harvest count</div>
+              <div><strong style="color:var(--teal)">VB-05</strong> → Completion tap ("pots moved")</div>
+              <div><strong style="color:var(--teal)">VC-01 ↑</strong> → Photo of protected plants</div>
+            </div>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Stories</div>
+          <div class="story-list">
+            <div class="story-pill">
+              <div class="story-id">VD-01</div>
+              <div class="story-desc">10-day silence on Xochitl's bush beans — nudge to harvest now, plants are at peak.</div>
+            </div>
+            <div class="story-pill multistep">
+              <div class="story-id">VB-05 <span class="multistep-badge" style="background:var(--green-soft);color:var(--green)">← Acknowledge</span></div>
+              <div class="story-desc">Microclimate heat alert — move newly repotted plants to greenhouse before noon.</div>
+            </div>
+            <div class="story-pill multistep">
+              <div class="story-id">VC-01 <span class="multistep-badge" style="background:var(--amber-soft);color:var(--amber)">← Decide</span></div>
+              <div class="story-desc">Hard freeze tomorrow — go protect sensitive plants using the chosen strategy.</div>
+            </div>
+            <div class="story-pill multistep">
+              <div class="story-id">VD-02 <span class="multistep-badge" style="background:var(--blue-soft);color:var(--blue)">→ Input</span></div>
+              <div class="story-desc">Weston may be silently picking peaches — check and report fruit load change.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TYPE 5: CLARIFY / CORRECT ── -->
+    <div class="type-card t5">
+      <div class="type-header">
+        <div class="type-badge">🔍</div>
+        <div class="type-meta">
+          <div class="pill-row" style="margin-bottom:6px">
+            <h3>Clarify / Correct</h3>
+            <span class="type-tag">Type 5</span>
+          </div>
+          <div class="type-subtitle">Resolve an anomaly · Investigative</div>
+          <div class="type-def">Growzi's reasoning is incomplete or its model of the garden has diverged from reality. It surfaces the gap and asks the user to resolve it. Unlike Decide, there are no pre-packaged options — Growzi presents what it observed, shares its hypothesis (if any), and invites the user to confirm or correct. Resolution pattern depends on the story: binary first, open input, or hypothesis selection. Often transitions into Input/Log or Decide.</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <div class="type-col">
+          <div class="col-label">Card Anatomy</div>
+          <div class="anatomy">
+            <div class="slot required"><span class="slot-dot"></span>Header — the anomaly or gap</div>
+            <div class="slot required"><span class="slot-dot"></span>Body copy — Growzi's observation + hypothesis</div>
+            <div class="slot optional"><span class="slot-dot"></span>Evidence zone — photo, anomaly highlight, map</div>
+            <div class="slot required"><span class="slot-dot"></span>Resolution zone — binary tap, open input, or hypotheses</div>
+            <div class="slot optional"><span class="slot-dot"></span>Input zone — if correction requires detail</div>
+            <div class="slot optional"><span class="slot-dot"></span>Step indicator — if resolution leads to next step</div>
+            <div class="slot required"><span class="slot-dot"></span>Confirm CTA</div>
+            <div class="slot optional"><span class="slot-dot"></span>Secondary CTA — "Not sure" / "Explain more"</div>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Valid Elements</div>
+          <div class="element-list">
+            <span class="el-pill core">Header</span>
+            <span class="el-pill core">Body copy</span>
+            <span class="el-pill core">Binary tap</span>
+            <span class="el-pill core">Primary CTA</span>
+            <span class="el-pill optional">Image / photo</span>
+            <span class="el-pill optional">Diagram</span>
+            <span class="el-pill optional">Data viz</span>
+            <span class="el-pill optional">Camera</span>
+            <span class="el-pill optional">Voice recorder</span>
+            <span class="el-pill optional">Text field</span>
+            <span class="el-pill optional">Option tiles</span>
+            <span class="el-pill optional">Accordion</span>
+            <span class="el-pill optional">Step indicator</span>
+            <span class="el-pill optional">Secondary CTA</span>
+            <span class="el-pill na">Slider</span>
+            <span class="el-pill na">Survey / rating</span>
+            <span class="el-pill na">Calendar view</span>
+          </div>
+        </div>
+        <div class="type-col">
+          <div class="col-label">Stories</div>
+          <div class="story-list">
+            <div class="story-pill multistep">
+              <div class="story-id">VA-04 <span class="multistep-badge" style="background:var(--amber-soft);color:var(--amber)">→ Decide</span></div>
+              <div class="story-desc">Unexpected shadow detected on Robin's phone scan — neighbor's fence changes sun conditions.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VB-04</div>
+              <div class="story-desc">Incompatible virtual layout — "heavy drinkers" placed next to "desert herbs" by Othello.</div>
+            </div>
+            <div class="story-pill multistep">
+              <div class="story-id">VB-06 <span class="multistep-badge" style="background:var(--blue-soft);color:var(--blue)">→ Input</span></div>
+              <div class="story-desc">William's seedling doesn't match expected cucumber — Growzi seeks visual clarification.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VC-02</div>
+              <div class="story-desc">Two weeks cold + cloud cover — Field Agent wants to validate updated growth predictions with Yosef.</div>
+            </div>
+            <div class="story-pill">
+              <div class="story-id">VA-05</div>
+              <div class="story-desc">Three-week gap in Quyen's calendar detected — succession gap needs acknowledgment or a fill crop suggestion.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /type-grid -->
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MULTI-STEP FLOWS
+════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Multi-Step Card Flows</div>
+  <p>When a story spans more than one interaction type, the card progresses through steps without leaving the surface. Each step below is a distinct interaction type with its own anatomy.</p>
+  <div class="multistep-section">
+
+    <div class="flow-row">
+      <div class="flow-id">VC-01</div>
+      <div class="flow-step" style="background:var(--green-soft);color:var(--green)">Acknowledge</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--amber-soft);color:var(--amber)">Decide</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--teal-soft);color:var(--teal)">Go Do + Return</div>
+      <div class="flow-note">Hard freeze warning → choose protection strategy → go protect, signal back with photo</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-id">VB-06</div>
+      <div class="flow-step" style="background:var(--violet-soft);color:var(--violet)">Clarify</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--blue-soft);color:var(--blue)">Input / Log</div>
+      <div class="flow-note">Unexpected seedling flagged → user submits photo to help Growzi identify it</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-id">VD-02</div>
+      <div class="flow-step" style="background:var(--teal-soft);color:var(--teal)">Go Do + Return</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--blue-soft);color:var(--blue)">Input / Log</div>
+      <div class="flow-note">Check if peaches were picked → user reports current fruit load to update virtual tree</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-id">VB-05</div>
+      <div class="flow-step" style="background:var(--green-soft);color:var(--green)">Acknowledge</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--teal-soft);color:var(--teal)">Go Do + Return</div>
+      <div class="flow-note">Microclimate heat alert delivered → user moves new pots to greenhouse and confirms</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-id">VA-04</div>
+      <div class="flow-step" style="background:var(--violet-soft);color:var(--violet)">Clarify</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--amber-soft);color:var(--amber)">Decide</div>
+      <div class="flow-note">Shadow anomaly confirmed (neighbor's fence) → user decides how to update sun-shade conditions</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-id">VA-03</div>
+      <div class="flow-step" style="background:var(--amber-soft);color:var(--amber)">Decide</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background:var(--teal-soft);color:var(--teal)">Go Do + Return</div>
+      <div class="flow-note">User decides to build compost tea brewer this weekend → task dispatched with checklist</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ELEMENT VOCABULARY
+════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Element Vocabulary</div>
+  <p>The full catalog of UI elements available across all interaction types. Colored dots indicate which types each element is valid in.</p>
+
+  <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+    <div class="legend-item"><span class="vi-dot t1c" style="width:10px;height:10px;border-radius:50%;display:inline-block"></span> Acknowledge</div>
+    <div class="legend-item"><span class="vi-dot t2c" style="width:10px;height:10px;border-radius:50%;display:inline-block"></span> Decide</div>
+    <div class="legend-item"><span class="vi-dot t3c" style="width:10px;height:10px;border-radius:50%;display:inline-block"></span> Input / Log</div>
+    <div class="legend-item"><span class="vi-dot t4c" style="width:10px;height:10px;border-radius:50%;display:inline-block"></span> Go Do + Return</div>
+    <div class="legend-item"><span class="vi-dot t5c" style="width:10px;height:10px;border-radius:50%;display:inline-block"></span> Clarify / Correct</div>
+  </div>
+
+  <div class="vocab-grid">
+
+    <div class="vocab-group">
+      <h4>Display</h4>
+      <div class="vocab-item">
+        <div class="vi-name">Header</div>
+        <div class="vi-desc">Title of the task, alert, or event. Always required.</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Body copy</div>
+        <div class="vi-desc">Growzi's reasoning, context, or instruction. Always required.</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Accordion</div>
+        <div class="vi-desc">Collapsible detail section — "why this matters," tradeoffs, extra context on demand.</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Step indicator</div>
+        <div class="vi-desc">Progress marker for multi-step cards. Shows current position in a flow.</div>
+        <div class="vi-types">
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-group">
+      <h4>Rich Media</h4>
+      <div class="vocab-item">
+        <div class="vi-name">Image / photo</div>
+        <div class="vi-desc">A photo from the garden, a reference image, or a before/after comparison.</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Data viz</div>
+        <div class="vi-desc">Chart, growth curve, degree-day accumulation, or trend graph.</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Diagram</div>
+        <div class="vi-desc">Sun path illustration, garden layout map, spatial or structural diagram.</div>
+        <div class="vi-types">
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Weather / forecast tile</div>
+        <div class="vi-desc">A compact card showing temperature, precipitation, or condition summary.</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t4c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Calendar view</div>
+        <div class="vi-desc">A date or planting timeline visualization. Used in planning decisions.</div>
+        <div class="vi-types">
+          <span class="vi-dot t2c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-group">
+      <h4>Decision Inputs</h4>
+      <div class="vocab-item">
+        <div class="vi-name">Option tiles</div>
+        <div class="vi-desc">Tappable cards for each choice. Include label, short description, optional tradeoff note.</div>
+        <div class="vi-types">
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Carousel</div>
+        <div class="vi-desc">Horizontally swipeable set of items to browse or select. Works for options, media, or history.</div>
+        <div class="vi-types">
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t3c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Binary tap</div>
+        <div class="vi-desc">Simple Yes / No or Confirm / Correct. Fast resolution for anomaly checks or quick confirmations.</div>
+        <div class="vi-types">
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-group">
+      <h4>Data Inputs</h4>
+      <div class="vocab-item">
+        <div class="vi-name">Camera / photo upload</div>
+        <div class="vi-desc">Capture or attach a photo. Used to log plant state, provide visual evidence, or confirm a condition.</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Voice recorder</div>
+        <div class="vi-desc">Short audio note. Growzi parses for qualitative or quantitative data (e.g. harvest logs).</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Text field</div>
+        <div class="vi-desc">Free-form typed response. Used for corrections, notes, or open-ended feedback.</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Numeric input</div>
+        <div class="vi-desc">A number field — count, weight, days, quantity. Direct entry without a range constraint.</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Slider</div>
+        <div class="vi-desc">Continuous range selection. Best for estimates on a known scale (e.g. "how full does this look?").</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-group">
+      <h4>Structured Inputs</h4>
+      <div class="vocab-item">
+        <div class="vi-name">Checklist</div>
+        <div class="vi-desc">One or more items to tick off. Can be sequential (step-by-step tasks) or independent (log multiple items).</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Survey / rating</div>
+        <div class="vi-desc">Structured response with a scale (1–5, emojis) or multi-choice. Used for qualitative assessment.</div>
+        <div class="vi-types">
+          <span class="vi-dot t3c"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-group">
+      <h4>Actions / CTAs</h4>
+      <div class="vocab-item">
+        <div class="vi-name">Primary CTA</div>
+        <div class="vi-desc">The main action button. Label varies by type: "Got it," "Confirm," "Submit," "I'm done," "Yes."</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Secondary CTA</div>
+        <div class="vi-desc">Softer path. Labels: "Snooze," "Skip," "Remind me later," "Can't right now," "Not sure."</div>
+        <div class="vi-types">
+          <span class="vi-dot t1c"></span>
+          <span class="vi-dot t2c"></span>
+          <span class="vi-dot t3c"></span>
+          <span class="vi-dot t4c"></span>
+          <span class="vi-dot t5c"></span>
+        </div>
+      </div>
+      <div class="vocab-item">
+        <div class="vi-name">Completion tap</div>
+        <div class="vi-desc">The return signal for physical tasks. A single "I'm done" action that closes the dispatch loop.</div>
+        <div class="vi-types">
+          <span class="vi-dot t4c"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FULL STORY MAP
+════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Story Map — All Virtual-Origin Stories</div>
+  <p>Every story mapped to its primary interaction type. Multi-step stories show the full chain. Return signals are defined for Go Do + Return stories.</p>
+
+  <div style="overflow-x:auto">
+  <table class="story-table">
+    <thead>
+      <tr>
+        <th>Story ID</th>
+        <th>Phase</th>
+        <th>Interaction Type</th>
+        <th>Summary</th>
+        <th>Return Signal / Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="s-id" style="color:var(--green)">VA-01</td><td class="s-phase">Plan</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Vacation conflicts with germination window — choose new planting date</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--green)">VA-02</td><td class="s-phase">Plan</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Low-maintenance layout proposed based on time budget analysis</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--green)">VA-03</td><td class="s-phase">Plan</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide → Go Do</span></td><td class="s-summary">Compost tea brewing window — user decides to build this weekend</td><td class="s-return">Checklist completion</td></tr>
+      <tr><td class="s-id" style="color:var(--green)">VA-04</td><td class="s-phase">Plan</td><td><span class="type-chip" style="background:var(--violet-soft);color:var(--violet)">Clarify → Decide</span></td><td class="s-summary">Unexpected shadow from neighbor's fence — update sun-shade conditions</td><td class="s-return">Decision CTA</td></tr>
+      <tr><td class="s-id" style="color:var(--green)">VA-05</td><td class="s-phase">Plan</td><td><span class="type-chip" style="background:var(--violet-soft);color:var(--violet)">Clarify</span></td><td class="s-summary">3-week succession gap in Quyen's calendar — acknowledge or fill with radish</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--amber)">VB-01</td><td class="s-phase">Plant</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge</span></td><td class="s-summary">Ground too cold for okra — planting signal delayed</td><td class="s-return">Dismiss</td></tr>
+      <tr><td class="s-id" style="color:var(--amber)">VB-02</td><td class="s-phase">Plant</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Rare heat-tolerant heirloom variety available at seed bank</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--amber)">VB-03</td><td class="s-phase">Plant</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Sterilized seed-start protocol proposed (Damping Off history)</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--amber)">VB-04</td><td class="s-phase">Plant</td><td><span class="type-chip" style="background:var(--violet-soft);color:var(--violet)">Clarify</span></td><td class="s-summary">Incompatible layout — heavy drinkers next to desert herbs</td><td class="s-return">Correction tap + relocation</td></tr>
+      <tr><td class="s-id" style="color:var(--amber)">VB-05</td><td class="s-phase">Plant</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge → Go Do</span></td><td class="s-summary">Heat alert — move newly repotted plants to greenhouse by noon</td><td class="s-return">Completion tap</td></tr>
+      <tr><td class="s-id" style="color:var(--amber)">VB-06</td><td class="s-phase">Plant</td><td><span class="type-chip" style="background:var(--violet-soft);color:var(--violet)">Clarify → Input</span></td><td class="s-summary">Unexpected seedling — William submits photo + voice note for ID</td><td class="s-return">Camera / voice</td></tr>
+      <tr><td class="s-id" style="color:var(--blue)">VC-01</td><td class="s-phase">Maintain</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge → Decide → Go Do</span></td><td class="s-summary">Hard freeze warning — choose protection strategy, then execute</td><td class="s-return">Photo of protected plants</td></tr>
+      <tr><td class="s-id" style="color:var(--blue)">VC-02</td><td class="s-phase">Maintain</td><td><span class="type-chip" style="background:var(--violet-soft);color:var(--violet)">Clarify</span></td><td class="s-summary">Two weeks cold + cloud cover — validate updated growth predictions</td><td class="s-return">Binary tap + optional note</td></tr>
+      <tr><td class="s-id" style="color:var(--blue)">VC-03</td><td class="s-phase">Maintain</td><td><span class="type-chip" style="background:var(--blue-soft);color:var(--blue)">Input / Log</span></td><td class="s-summary">Squash fruit load estimate — Umar confirms predicted weight</td><td class="s-return">Numeric input</td></tr>
+      <tr><td class="s-id" style="color:var(--blue)">VC-04</td><td class="s-phase">Maintain</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge</span></td><td class="s-summary">Hornworm pest alert — Virtual Plants updated to Threat Level High</td><td class="s-return">Dismiss / Snooze</td></tr>
+      <tr><td class="s-id" style="color:var(--teal)">VD-01</td><td class="s-phase">Harvest</td><td><span class="type-chip" style="background:var(--teal-soft);color:var(--teal)">Go Do + Return</span></td><td class="s-summary">10-day silence on bush beans — nudge to harvest at peak</td><td class="s-return">Completion tap + optional count</td></tr>
+      <tr><td class="s-id" style="color:var(--teal)">VD-02</td><td class="s-phase">Harvest</td><td><span class="type-chip" style="background:var(--teal-soft);color:var(--teal)">Go Do → Input</span></td><td class="s-summary">Weston may be silently picking peaches — check and report fruit load</td><td class="s-return">Numeric input / photo</td></tr>
+      <tr><td class="s-id" style="color:var(--teal)">VD-03</td><td class="s-phase">Harvest</td><td><span class="type-chip" style="background:var(--blue-soft);color:var(--blue)">Input / Log</span></td><td class="s-summary">Victoria's voice note — "7 medium tomatoes" → quantitative weight</td><td class="s-return">Voice recorder</td></tr>
+      <tr><td class="s-id" style="color:var(--teal)">VD-04</td><td class="s-phase">Harvest</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge</span></td><td class="s-summary">"Peak flavor today" harvest nudge</td><td class="s-return">Dismiss / Snooze</td></tr>
+      <tr><td class="s-id" style="color:var(--teal)">VD-05</td><td class="s-phase">Harvest</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge</span></td><td class="s-summary">User harvested everything at once — suggests staggered approach next time</td><td class="s-return">Dismiss</td></tr>
+      <tr><td class="s-id" style="color:var(--teal)">VD-06</td><td class="s-phase">Harvest</td><td><span class="type-chip" style="background:var(--green-soft);color:var(--green)">Acknowledge</span></td><td class="s-summary">Crop past peak — reframed as seed saving / composting opportunity</td><td class="s-return">Dismiss</td></tr>
+      <tr><td class="s-id" style="color:var(--violet)">VE-01</td><td class="s-phase">Renew</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Declining performance — leave fallow or rotate crop families</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--violet)">VE-02</td><td class="s-phase">Renew</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Seasonal boundary — reset proposal: clear tasks, summarize, renew</td><td class="s-return">—</td></tr>
+      <tr><td class="s-id" style="color:var(--violet)">VE-03</td><td class="s-phase">Renew</td><td><span class="type-chip" style="background:var(--amber-soft);color:var(--amber)">Decide</span></td><td class="s-summary">Repeated struggle pattern — tool or structural change with tradeoffs</td><td class="s-return">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="footnote">
+  Growzi Interaction Type Framework · v1.0 · April 2026 · Virtual-origin stories only · Physical-origin stories TBD
+</div>
+
+</div><!-- /doc-body -->
+</body>
+</html>
